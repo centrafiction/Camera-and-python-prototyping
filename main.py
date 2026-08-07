@@ -7,9 +7,18 @@ from mediapipe.tasks import python
 #Create Hand Landmarker
 base_options = python.BaseOptions(model_asset_path="hand_landmarker.task")
 
-options = python.vision.HandLandmarkerOptions(base_options=base_options, num_hands=2, running_mode=python.vision.RunningMode.VIDEO)
+options = python.vision.HandLandmarkerOptions(base_options=base_options, num_hands=4, running_mode=python.vision.RunningMode.VIDEO)
 
 hand_landmarker = python.vision.HandLandmarker.create_from_options(options)
+# Hand connections
+HAND_CONNECTIONS = [
+    (0,1),(1,2),(2,3),(3,4),        # Thumb
+    (0,5),(5,6),(6,7),(7,8),        # Index
+    (5,9),(9,10),(10,11),(11,12),   # Middle
+    (9,13),(13,14),(14,15),(15,16), # Ring
+    (13,17),(17,18),(18,19),(19,20),# Pinky
+    (0,17)                          # Palm base connection
+]
 
 #OPEN WEBCAM
 frame_timestamp=0
@@ -38,13 +47,50 @@ while True:
 
         for hand_landmarks, handedness in zip(result.hand_landmarks, result.handedness):
             hand_name = handedness[0].category_name #"left" or "right"
+
+            if hand_name == "Left":
+                hand_name = "Right"
+            else:
+                hand_name = "Left"
             #convert landmarks to pixel coordinates
             h,w,c = frame.shape
+
+            for start, end in HAND_CONNECTIONS:
+
+                start_landmark = hand_landmarks[start]
+                end_landmark = hand_landmarks[end]
+
+                start_x = int(start_landmark.x * w)
+                start_y = int(start_landmark.y * h)
+
+                end_x = int(end_landmark.x * w)
+                end_y = int(end_landmark.y * h)
+
+                cv2.line(
+                    frame,
+                    (start_x, start_y),
+                    (end_x, end_y),
+                    (0, 0, 0),
+                    3
+                )
 
             for landmark in hand_landmarks:
                 x = int(landmark.x * w)
                 y = int(landmark.y * h)
-                cv2.circle(frame, (x,y), 9, (140, 45, 69), -3) #ITS BGR NOR RGB
+                cv2.circle(frame, (x,y), 9, (140, 45, 69), -1) #ITS BGR NOR RGB
+
+
+
+                #wrist poistion
+                wrist = hand_landmarks[0]
+                wrist_x = int(wrist.x * w)
+                wrist_y = int(wrist.y * h)
+
+                #display left and right
+                cv2.putText(frame, hand_name,
+                        (wrist_x, wrist_y - 30), cv2.FONT_HERSHEY_DUPLEX, 1,
+                        (69, 45, 140), 2)
+
 
 
     cv2.imshow("frame", frame)
