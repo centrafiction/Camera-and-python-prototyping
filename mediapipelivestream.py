@@ -2,9 +2,11 @@ import cv2
 import time
 import numpy as np
 import mediapipe as mp
+from controller import *
 from mediapipe.tasks import python
 from gesture_detection import thumb_touching_palm
 
+previous_touch = False
 latest_result = None
 def result_callback(result, output_image, timestamp_ms):
     global latest_result
@@ -109,11 +111,22 @@ while True:
                 
             #Thumb gesture test
             #print("Za Handu")
+            """
             if thumb_touching_palm(hand_landmarks):
                 print("TOUCHING")
+                press_cross()
             else:
                 print("NOT TOUCHING")
-             
+                release_cross()
+            """
+            touching = thumb_touching_palm(hand_landmarks)
+            if touching and not previous_touch:
+                print("Cross Pressed")
+                press_cross()
+            elif not touching and previous_touch:
+                print("Cross released")
+                release_cross()
+            previous_touch = touching
         
 
 
