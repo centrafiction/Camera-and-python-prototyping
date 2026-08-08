@@ -7,7 +7,8 @@ OpenCV is for detecting and using the camera for the mediapipe things
 Mediapipe is for registering the landmarks, I will have to rewrite a lot of the code later to clean it up and make a new repo.
 
 
-
+making this a finally year project will make it more favoured onto the game itsself
+livestream is better than video 
 
 
 
