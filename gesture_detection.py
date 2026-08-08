@@ -59,4 +59,4 @@ def clock_it(hand_landmarks):
 
     ratio = clock_it_distance / hand_size
 
-    return ratio < 0.25
+    return ratio < 0.07
