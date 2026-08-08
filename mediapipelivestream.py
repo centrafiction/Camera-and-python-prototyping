@@ -3,6 +3,7 @@ import time
 import numpy as np
 import mediapipe as mp
 from mediapipe.tasks import python
+from gesture_detection import thumb_touching_palm
 
 latest_result = None
 def result_callback(result, output_image, timestamp_ms):
@@ -56,6 +57,7 @@ while True:
     #draw landmarks
     if latest_result is not None and latest_result.hand_landmarks:
 
+
         for hand_landmarks, handedness in zip(latest_result.hand_landmarks, latest_result.handedness):
             hand_name = handedness[0].category_name #"left" or "right"
 
@@ -65,6 +67,8 @@ while True:
                 hand_name = "Left"
             #convert landmarks to pixel coordinates
             h,w,c = frame.shape
+
+
 
             for start, end in HAND_CONNECTIONS:
 
@@ -86,6 +90,7 @@ while True:
                 )
 
             for landmark in hand_landmarks:
+                #drawing circles on each joint or "landmark"
                 x = int(landmark.x * w)
                 y = int(landmark.y * h)
                 cv2.circle(frame, (x,y), 9, (140, 45, 69), -1) #ITS BGR NOR RGB
@@ -101,6 +106,15 @@ while True:
                 cv2.putText(frame, hand_name,
                         (wrist_x, wrist_y - 30), cv2.FONT_HERSHEY_DUPLEX, 1,
                         (69, 45, 140), 2)
+                
+            #Thumb gesture test
+            #print("Za Handu")
+            if thumb_touching_palm(hand_landmarks):
+                print("TOUCHING")
+            else:
+                print("NOT TOUCHING")
+             
+        
 
 
 
