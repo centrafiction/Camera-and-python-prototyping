@@ -14,7 +14,20 @@ livestream is better than video
 
 
 
-
+## Gestures
+- Thumbs up
+- Thumbs down
+- Clock it
+- The bird
+- Peace Sign
+- Pinky Up
+- 1
+- 2
+- 3
+- 4
+- 5
+- Fist
+- Spider-Man
 
 ## Research links
 - https://www.reddit.com/r/reinforcementlearning/comments/l56qls/virtual_gamepads_in_python/ (Virtual Gamepads)
