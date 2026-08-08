@@ -1,0 +1,23 @@
+# Notes and things ive noticed
+
+VGamepad library allows you to create a virtual controller for gamepad inputs, I will probably use it for my game.
+
+OpenCV is for detecting and using the camera for the mediapipe things
+
+Mediapipe is for registering the landmarks, I will have to rewrite a lot of the code later to clean it up and make a new repo.
+
+
+
+
+
+
+
+
+
+
+## Research links
+- https://www.reddit.com/r/reinforcementlearning/comments/l56qls/virtual_gamepads_in_python/ (Virtual Gamepads)
+- https://github.com/jrmusan/mediapipe_gesture_recognition/tree/main
+- https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker
+- https://developers.google.com/edge/mediapipe/images/solutions/hand-landmarks.png
+- https://www.geeksforgeeks.org/machine-learning/face-and-hand-landmarks-detection-using-python-mediapipe-opencv/
