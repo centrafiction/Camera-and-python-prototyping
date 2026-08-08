@@ -4,9 +4,10 @@ import numpy as np
 import mediapipe as mp
 from controller import *
 from mediapipe.tasks import python
-from gesture_detection import thumb_touching_palm
+from gesture_detection import *
 
-previous_touch = False
+previous_thumbtouch = False
+previous_indextouch = False
 latest_result = None
 def result_callback(result, output_image, timestamp_ms):
     global latest_result
@@ -119,14 +120,25 @@ while True:
                 print("NOT TOUCHING")
                 release_cross()
             """
-            touching = thumb_touching_palm(hand_landmarks)
-            if touching and not previous_touch:
+
+            thumb_touching = thumb_touching_palm(hand_landmarks)
+            index_touching = index_touching_palm(hand_landmarks)
+            #thumb gesture
+            if thumb_touching and not previous_thumbtouch:
                 print("Cross Pressed")
                 press_cross()
-            elif not touching and previous_touch:
+            elif not thumb_touching and previous_thumbtouch:
                 print("Cross released")
                 release_cross()
-            previous_touch = touching
+                # index finger gesture
+            if index_touching and not previous_indextouch:
+                print("R! pressed")
+                press_r1()
+            elif not index_touching and previous_indextouch:
+                print("R1 released")
+                release_r1()
+            previous_thumbtouch = thumb_touching
+            previous_indextouch = index_touching
         
 
 

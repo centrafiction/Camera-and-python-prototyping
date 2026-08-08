@@ -32,3 +32,17 @@ def thumb_touching_palm(hand_landmarks):
         print("NOT TOUCHING", thumb_distance)
         return False
     """
+def index_touching_palm(hand_landmarks):
+    index_tip = hand_landmarks[8]
+    index_mcp = hand_landmarks[5]
+
+    wrist = hand_landmarks[0]
+    middle_base = hand_landmarks[9]
+
+
+    index_distance = distance(index_tip, index_mcp)
+    hand_size = distance(wrist, middle_base)
+
+    ratio = index_distance / hand_size
+
+    return ratio < 0.25
