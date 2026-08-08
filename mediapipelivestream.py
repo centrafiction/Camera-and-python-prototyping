@@ -5,6 +5,7 @@ import mediapipe as mp
 from controller import *
 from mediapipe.tasks import python
 from gesture_detection import *
+from gesturedetectionclass import *
 
 previous_rightthumb = False
 previous_rightindex = False
@@ -19,7 +20,7 @@ base_options = python.BaseOptions(model_asset_path="hand_landmarker.task")
 
 options = python.vision.HandLandmarkerOptions(
     base_options=base_options, 
-    num_hands=4, 
+    num_hands=2, 
     running_mode=python.vision.RunningMode.LIVE_STREAM,
     result_callback=result_callback
     )
@@ -64,6 +65,8 @@ while True:
 
         for hand_landmarks, handedness in zip(latest_result.hand_landmarks, latest_result.handedness):
             hand_name = handedness[0].category_name #"left" or "right"
+
+            hand = HandLandmarks(hand_landmarks)
 
             if hand_name == "Left":
                 hand_name = "Right"
@@ -122,19 +125,12 @@ while True:
                 release_cross()
             """
  
-            thumb_touching = thumb_touching_palm(hand_landmarks)
+            thumb_touching = thumb_touching_palmm(hand)
             index_touching = index_touching_palm(hand_landmarks)
             clock_it_touching = clock_it(hand_landmarks)
             #thumb gesture
             if hand_name == "Right":
-                """
-                if thumb_touching and not previous_rightthumb:
-                    print("Cross Pressed")
-                    press_cross()
-                elif not thumb_touching and previous_rightthumb:
-                    print("Cross released")
-                    release_cross()
-                """
+
                 # index finger gesture
                 if index_touching and not previous_rightindex:
                     print("R! pressed")
@@ -149,10 +145,17 @@ while True:
                     print("not clocking it")
                     release_cross()
                 previous_clockit = clock_it_touching
-                previous_rightthumb = thumb_touching
+                #previous_rightthumb = thumb_touching
                 previous_rightindex = index_touching
             elif hand_name == "Left":
-                pass
+                if thumb_touching and not previous_rightthumb:
+                    print("Cross Pressed")
+                    press_cross()
+                elif not thumb_touching and previous_rightthumb:
+                    print("Cross released")
+                    release_cross()
+                previous_rightthumb = thumb_touching    
+                
             
 
 
