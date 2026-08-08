@@ -12,3 +12,13 @@ def release_cross():
         button=vg.DS4_BUTTONS.DS4_BUTTON_CROSS
     )
     gamepad.update()
+def press_r1():
+    gamepad.press_button(
+        button=vg.DS4_BUTTONS.DS4_BUTTON_SHOULDER_RIGHT
+    )
+    gamepad.update()
+def release_r1():
+    gamepad.release_button(
+        button=vg.DS4_BUTTONS.DS4_BUTTON_SHOULDER_RIGHT
+    )
+    gamepad.update()
