@@ -46,3 +46,17 @@ def index_touching_palm(hand_landmarks):
     ratio = index_distance / hand_size
 
     return ratio < 0.25
+
+def clock_it(hand_landmarks):
+    index_tip = hand_landmarks[8]
+    thumb_tip = hand_landmarks[4]
+
+    wrist = hand_landmarks[0]
+    middle_base = hand_landmarks[9]
+
+    clock_it_distance = distance(thumb_tip, index_tip)
+    hand_size = distance(wrist, middle_base)
+
+    ratio = clock_it_distance / hand_size
+
+    return ratio < 0.25

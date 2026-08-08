@@ -6,8 +6,9 @@ from controller import *
 from mediapipe.tasks import python
 from gesture_detection import *
 
-previous_thumbtouch = False
-previous_indextouch = False
+previous_rightthumb = False
+previous_rightindex = False
+previous_clockit = False
 latest_result = None
 def result_callback(result, output_image, timestamp_ms):
     global latest_result
@@ -120,26 +121,39 @@ while True:
                 print("NOT TOUCHING")
                 release_cross()
             """
-
+ 
             thumb_touching = thumb_touching_palm(hand_landmarks)
             index_touching = index_touching_palm(hand_landmarks)
+            clock_it_touching = clock_it(hand_landmarks)
             #thumb gesture
-            if thumb_touching and not previous_thumbtouch:
-                print("Cross Pressed")
-                press_cross()
-            elif not thumb_touching and previous_thumbtouch:
-                print("Cross released")
-                release_cross()
+            if hand_name == "Right":
+                """
+                if thumb_touching and not previous_rightthumb:
+                    print("Cross Pressed")
+                    press_cross()
+                elif not thumb_touching and previous_rightthumb:
+                    print("Cross released")
+                    release_cross()
+                """
                 # index finger gesture
-            if index_touching and not previous_indextouch:
-                print("R! pressed")
-                press_r1()
-            elif not index_touching and previous_indextouch:
-                print("R1 released")
-                release_r1()
-            previous_thumbtouch = thumb_touching
-            previous_indextouch = index_touching
-        
+                if index_touching and not previous_rightindex:
+                    print("R! pressed")
+                    press_r1()
+                elif not index_touching and previous_rightindex:
+                    print("R1 released")
+                    release_r1()
+                if clock_it_touching and not previous_clockit:
+                    print("Clock it nigga")
+                    press_cross()
+                elif not clock_it_touching and previous_clockit:
+                    print("not clocking it")
+                    release_cross()
+                previous_clockit = clock_it_touching
+                previous_rightthumb = thumb_touching
+                previous_rightindex = index_touching
+            elif hand_name == "Left":
+                pass
+            
 
 
 
