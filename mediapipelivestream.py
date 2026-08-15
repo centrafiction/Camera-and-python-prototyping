@@ -4,7 +4,7 @@ import numpy as np
 import mediapipe as mp
 from controller import *
 from mediapipe.tasks import python
-from gesture_detection import *
+#from gesture_detection import *
 from gesturedetectionclass import *
 
 previous_rightthumb = False
@@ -47,7 +47,7 @@ while True:
     ret, frame = cap.read()
     if not ret:
         break
-
+    
     
     frame = cv2.flip(frame, 1)
     rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
@@ -125,9 +125,12 @@ while True:
                 release_cross()
             """
  
-            thumb_touching = thumb_touching_palmm(hand)
-            index_touching = index_touching_palm(hand_landmarks)
-            clock_it_touching = clock_it(hand_landmarks)
+            thumb_touching = thumb_touching_palm(hand)
+            index_touching = index_touching_palm(hand)
+            clock_it_touching = clock_it(hand)
+            angle = hand_tilt(hand)
+            difference = angle_difference(angle, 145)
+            steering = steering_value(difference)
             #thumb gesture
             if hand_name == "Right":
 
@@ -154,6 +157,10 @@ while True:
                 elif not thumb_touching and previous_rightthumb:
                     print("Cross released")
                     release_cross()
+                
+                #print("Hand Angle:", angle)
+                #print("Difference:", difference)
+                print("Steering:", steering)
                 previous_rightthumb = thumb_touching    
                 
             

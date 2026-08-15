@@ -1,4 +1,5 @@
 import math
+import numpy as np
 
 def distance(point1, point2):
     return math.sqrt(
@@ -41,7 +42,46 @@ class HandLandmarks:
     def findhandsize(self):
         return distance(self.wrist,self.middle_mcp)
 
-def thumb_touching_palmm(hand):
+#Gestures
+def thumb_touching_palm(hand):
     thumb_distance = distance(hand.thumb_tip,hand.middle_mcp)
     ratio = thumb_distance / hand.hand_size
     return ratio < 0.25
+
+def index_touching_palm(hand):
+    index_distance = distance(hand.index_tip, hand.index_mcp)
+    ratio = index_distance / hand.hand_size
+    return ratio < 0.25
+
+def clock_it(hand):
+    clock_it_distance = distance(hand.thumb_tip, hand.index_tip)
+    ratio = clock_it_distance / hand.hand_size
+    return ratio < 0.1
+
+def hand_tilt(hand):
+    dx = hand.pinky_mcp.x - hand.index_mcp.x
+    dy = hand.pinky_mcp.y - hand.index_mcp.y
+
+    angle = math.degrees(math.atan2(dy,dx))
+
+    return angle
+
+def angle_difference(angle,neutral):
+    difference = angle - neutral
+
+    while difference > 180:
+        difference -=360
+    while difference < -180:
+        difference +=360
+    return difference
+
+def steering_value(difference):
+    difference = np.clip(difference, -45, 90)
+
+    return int(
+        np.interp(
+            difference,
+            [-45,0,90],
+            [-32768, 0, 32767]
+        )
+    )
