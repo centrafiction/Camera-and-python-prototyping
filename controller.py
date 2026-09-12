@@ -22,3 +22,10 @@ def release_r1():
         button=vg.DS4_BUTTONS.DS4_BUTTON_SHOULDER_RIGHT
     )
     gamepad.update()
+def left_stick_motion(value):
+    gamepad.left_joystick(
+        x_value=value,
+        y_value=0
+    )
+    gamepad.update()
+    

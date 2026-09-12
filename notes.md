@@ -17,7 +17,7 @@ livestream is better than video
 ## Gestures
 - Thumbs up
 - Thumbs down
-- Clock it
+- Clock it https://tenor.com/view/latto-clock-it-gif-6549786245035178065
 - The bird
 - Peace Sign
 - Pinky Up

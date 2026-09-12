@@ -27,7 +27,7 @@ options = python.vision.HandLandmarkerOptions(
 
 
 hand_landmarker = python.vision.HandLandmarker.create_from_options(options)
-# Hand connections
+# Hand connections (For drawing lines)
 HAND_CONNECTIONS = [
     (0,1),(1,2),(2,3),(3,4),        # Thumb
     (0,5),(5,6),(6,7),(7,8),        # Index
@@ -36,7 +36,24 @@ HAND_CONNECTIONS = [
     (13,17),(17,18),(18,19),(19,20),# Pinky
     (0,17)                          # Palm base connection
 ]
+def calibrate_steering():
+    print("Put hand in HARD LEFT position")
+    input("Press Enter...")
+    left_angle = hand_tilt(hand)
 
+    print("Put hand in NEUTRAL position")
+    input("Press Enter...")
+    neutral_angle = hand_tilt(hand)
+
+    print("Put hand in HARD RIGHT position")
+    input("Press Enter...")
+    right_angle = hand_tilt(hand)
+
+    print("Hard left:", left_angle)
+    print("Neutral:", neutral_angle)
+    print("Hard right:", right_angle)
+
+    return left_angle, neutral_angle, right_angle
 #OPEN WEBCAM
 frame_timestamp = int(time.time() * 1000)
 
@@ -124,12 +141,13 @@ while True:
                 print("NOT TOUCHING")
                 release_cross()
             """
+            
  
             thumb_touching = thumb_touching_palm(hand)
             index_touching = index_touching_palm(hand)
             clock_it_touching = clock_it(hand)
             angle = hand_tilt(hand)
-            difference = angle_difference(angle, 145)
+            difference = angle_difference(angle, 162.318)
             steering = steering_value(difference)
             #thumb gesture
             if hand_name == "Right":
@@ -161,6 +179,9 @@ while True:
                 #print("Hand Angle:", angle)
                 #print("Difference:", difference)
                 print("Steering:", steering)
+                rev_steer = -steering
+                left_stick_motion(rev_steer)
+                #calibrate_steering()
                 previous_rightthumb = thumb_touching    
                 
             

@@ -1,6 +1,7 @@
 import math
 import numpy as np
 
+#fucntions for finding the absolute distance of two points of the hand landmark
 def distance(point1, point2):
     return math.sqrt(
         (point1.x - point2.x) **2 +
@@ -63,6 +64,7 @@ def hand_tilt(hand):
     dy = hand.pinky_mcp.y - hand.index_mcp.y
 
     angle = math.degrees(math.atan2(dy,dx))
+    
 
     return angle
 
@@ -76,12 +78,23 @@ def angle_difference(angle,neutral):
     return difference
 
 def steering_value(difference):
-    difference = np.clip(difference, -45, 90)
-
-    return int(
-        np.interp(
-            difference,
-            [-45,0,90],
-            [-32768, 0, 32767]
+    #difference = np.clip(difference, -45, 90)
+    steering = int(
+            np.interp(
+                difference,
+                [-60.189, 0, 89.748],
+                [-32768, 0, 32767]
+            )
         )
-    )
+    if -4500 < steering < 4500:
+        steering = 0
+
+    return steering
+
+#HARD LEFT 102.129
+#NEUTRAL 162.318
+#HARD RIGHT -107.934
+'''
+DIFFERENCE IS CALCULATED BYT DOING THE FOUND ANGLE MINUS THE NEUTRAL
+BUT IT HAS TO BE BETWEEN 180 AND - 180
+'''
